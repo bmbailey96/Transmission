@@ -15,13 +15,13 @@ A release moves in one direction:
 
 Discovery, classification and writing use rules-v1 with no AI calls. Conservative headline extraction identifies supported album announcements; ambiguous announcements enter a bounded review inbox. Structured release listings fill coverage gaps.
 Attention bands describe recorded evidence: direct pick, returning artist, stated curiosity, or exploration. They are not probabilities. Quiet listening periods are not negative evidence. Old AI estimates remain archived and are not displayed as current judgments.
-Dates advance independently of taste judgments. No new rules-only release automatically enters Spotify under the old prediction threshold. Existing previously scored queue entries retain their original handling.
+Dates advance independently of taste judgments.
 
 ## Spotify
 Spotify is a side effect, not proof that release processing succeeded.
 
-Only unfamiliar released albums predicted at 85+ enter the discovery queue.
-At most one track per album is added, and additions pause at 50 tracks.
+Released albums by returning artists and artists flagged for future listening qualify. Legacy predictions of 85+ also qualify.
+The worker appends one track per eligible album and skips duplicate tracks.
 Directly named favorites stay in the user's picks, not the sampling queue.
 An existing playlist is never silently trimmed by the scheduled engine.
 

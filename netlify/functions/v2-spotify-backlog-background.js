@@ -1,6 +1,6 @@
 const { connectLambda } = require('@netlify/blobs');
-const { getState, saveState, allReleases } = require('../../lib/v2/store');
-const { syncSpotify, SCORE_FOR_SPOTIFY, spotifyEligible } = require('../../lib/v2/engine');
+const { getState, saveState } = require('../../lib/v2/store');
+const { syncSpotify, spotifyBatch } = require('../../lib/v2/engine');
 
 const MAX_PER_RUN = 2;
 
@@ -9,37 +9,7 @@ exports.handler = async function (event) {
 
   try {
     const state = await getState();
-    const now = Date.now();
-
-    // Retire stale pending/error records that no longer clear the stricter
-    // playlist bar, so they cannot consume manual or scheduled retry slots.
-    for (const r of allReleases(state)) {
-      if (
-        r.lifecycle === 'released' &&
-        typeof r.score === 'number' &&
-        !spotifyEligible(r) &&
-        (r.spotify?.status === 'pending' || r.spotify?.status === 'error')
-      ) {
-        r.spotify = { status: 'not_needed', attempts: r.spotify?.attempts || 0 };
-      }
-    }
-
-    const candidates = allReleases(state)
-      .filter(r =>
-        r.lifecycle === 'released' &&
-        spotifyEligible(r) &&
-        (r.spotify?.status === 'pending' || r.spotify?.status === 'error') &&
-        (r.spotify?.attempts || 0) < 5 &&
-        (
-          !r.spotify.nextRetryAt ||
-          new Date(r.spotify.nextRetryAt).getTime() <= now
-        )
-      )
-      .sort((a, b) =>
-        (b.score - a.score) ||
-        String(b.releaseDate || '').localeCompare(String(a.releaseDate || ''))
-      );
-
+    const candidates = spotifyBatch(state);
     const batch = candidates.slice(0, MAX_PER_RUN);
     const results = [];
 
@@ -58,7 +28,6 @@ exports.handler = async function (event) {
 
     console.log('V2 Spotify backlog batch:', JSON.stringify({
       ok: true,
-      threshold: SCORE_FOR_SPOTIFY,
       candidatesBeforeRun: candidates.length,
       processed: results.length,
       remaining: Math.max(0, candidates.length - results.length),

@@ -51,8 +51,7 @@ For released albums above the threshold:
 
 A Spotify failure cannot make the album disappear from Transmission.
 
-The active discovery playlist accepts one track from an unfamiliar released
-album scored 85+, up to 50 tracks. Existing songs are not pruned by the engine.
+The active discovery playlist accepts one track per released album from returning artists, artists marked for future listening, or legacy predictions of 85+. Existing songs are not pruned by the engine.
 `node scripts/spotify-audit.js` makes a read-only full playlist report using
 the deployment's Spotify environment variables. Applying a reviewed report
 requires `--apply` and `SPOTIFY_EXPECTED_SNAPSHOT`; the script copies the entire
@@ -79,9 +78,7 @@ The old interface remains at `/legacy.html`.
 
 Release-date transitions retain the existing prediction when Anthropic scoring
 fails. These records remain explicitly unrescored and retry once per day; no
-replacement score is invented. Spotify still requires 85+ and excludes confirmed
-picks, selects one song, and stops at the existing 50-track limit. New discovery
-still requires a funded Anthropic API account.
+replacement score is invented. Spotify excludes confirmed picks and appends one song per eligible release. Rules-based discovery runs without AI credits.
 
 Rewind uses this site's existing `RESEND_API_KEY` and `DIGEST_FROM_EMAIL` for daily
 selected-film checks at 14:20 UTC. `rewind-watchlist` verifies the browser's GitHub

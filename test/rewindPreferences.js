@@ -1,4 +1,6 @@
 const assert=require('node:assert/strict');
+// This fixture exercises an upcoming October 23 announcement.
+require('node:test').mock.timers.enable({apis:['Date'], now:Date.UTC(2026,9,20,12)});
 const path=require.resolve('@netlify/blobs');const state=new Map();
 require.cache[path]={id:path,filename:path,loaded:true,exports:{connectLambda(){},getStore(){return {get:async key=>state.get(key),setJSON:async(key,value)=>state.set(key,value)}}}};
 let providers={rent:[{provider_id:10,provider_name:'Amazon Video'}]},amount=19.99,mails=[];

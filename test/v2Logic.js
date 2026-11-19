@@ -1,8 +1,8 @@
 const assert = require('node:assert/strict');
 const { releaseKey } = require('../lib/v2/store');
-const { lifecycleFor, spotifyBackoffHours, safeIsoDate, SCORE_FOR_SPOTIFY, spotifyEligible } = require('../lib/v2/engine');
+const { lifecycleFor, spotifyBackoffHours, safeIsoDate, SCORE_FOR_SPOTIFY, spotifyEligible, spotifyBatch } = require('../lib/v2/engine');
 const { picks, toHear, anticipated } = require('../data/curated2026');
-const { pickTracks, MAX_ACTIVE_TRACKS } = require('../lib/spotify/spotifyPlaylist');
+const { pickTracks } = require('../lib/spotify/spotifyPlaylist');
 const { buildListeningHistorySection } = require('../lib/scoring/listeningHistory');
 
 assert.equal(releaseKey('Phoebe Bridgers', 'Lost Weekend'), 'phoebe-bridgers__lost-weekend');
@@ -22,7 +22,7 @@ assert.equal(safeIsoDate('not a date'), null);
 assert.equal(safeIsoDate(null), null);
 
 assert.equal(SCORE_FOR_SPOTIFY, 85);
-assert.equal(MAX_ACTIVE_TRACKS, 50);
+
 assert.equal(picks.length, 40);
 assert.equal(toHear.length, 5);
 assert.equal(anticipated.length, 11);
@@ -38,3 +38,11 @@ assert.equal(pickTracks(sampleTracks, [], 1)[0].id, 'one');
 assert.match(buildListeningHistorySection('an artist missing from the export'), /does not establish dislike/);
 
 console.log('Transmission V2 logic checks passed');
+
+const skipped = { artist: 'Fixture', albumTitle: 'Release', releaseDate: '2026-09-19',
+  lifecycle: 'released', scoringMethod: 'rules-v1', attentionBand: 'interest',
+  spotify: { status: 'not_needed' } };
+const records = [skipped, {...skipped, releaseDate:'2026-09-18'}, {...skipped, attentionBand:'explore'},
+  {...skipped, spotify:{status:'added'}}, {...skipped, lifecycle:'upcoming'}];
+assert.deepEqual(spotifyBatch({releases:Object.fromEntries(records.entries())}), [skipped]);
+assert.equal(skipped.spotify.status, 'pending');
