@@ -51,7 +51,7 @@ For released albums above the threshold:
 
 A Spotify failure cannot make the album disappear from Transmission.
 
-The active discovery playlist accepts one track per released album from returning artists, artists marked for future listening, or legacy predictions of 85+. Existing songs are not pruned by the engine.
+The active discovery playlist accepts one track per released album from returning artists on the Transmission watchlist, artists marked for future listening, or legacy predictions of 85+. Existing songs are not pruned by the engine.
 `node scripts/spotify-audit.js` makes a read-only full playlist report using
 the deployment's Spotify environment variables. Applying a reviewed report
 requires `--apply` and `SPOTIFY_EXPECTED_SNAPSHOT`; the script copies the entire

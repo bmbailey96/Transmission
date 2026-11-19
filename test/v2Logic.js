@@ -46,3 +46,9 @@ const records = [skipped, {...skipped, releaseDate:'2026-09-18'}, {...skipped, a
   {...skipped, spotify:{status:'added'}}, {...skipped, lifecycle:'upcoming'}];
 assert.deepEqual(spotifyBatch({releases:Object.fromEntries(records.entries())}), [skipped]);
 assert.equal(skipped.spotify.status, 'pending');
+
+const waylon = { ...skipped, artist: 'Waylon Jennings', albumTitle: 'Diamonds',
+  attentionBand: 'returning', archivedAiScore: 25, spotify: {status:'pending', attempts:0} };
+assert.deepEqual(spotifyBatch({releases:{waylon}}), []);
+assert.equal(waylon.spotify.status, 'not_needed');
+assert.equal(spotifyEligible({...waylon, artist:'Fenne Lily'}), true);
