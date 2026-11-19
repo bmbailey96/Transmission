@@ -52,3 +52,11 @@ const waylon = { ...skipped, artist: 'Waylon Jennings', albumTitle: 'Diamonds',
 assert.deepEqual(spotifyBatch({releases:{waylon}}), []);
 assert.equal(waylon.spotify.status, 'not_needed');
 assert.equal(spotifyEligible({...waylon, artist:'Fenne Lily'}), true);
+
+const unfamiliar = { ...waylon, artist:'New Artist', attentionBand:'explore', link:'https://example.com/album' };
+assert.equal(spotifyEligible({...unfamiliar, albumDescription:'Chamber folk assembled from field recordings.'}), true);
+assert.equal(spotifyEligible({...unfamiliar, albumDescription:'A new album due Friday.'}), false);
+assert.equal(spotifyEligible({...unfamiliar, artist:'Fenne Lily'}), true);
+const {albumMatchScore} = require('../lib/spotify/spotifyPlaylist');
+assert.equal(albumMatchScore({name:'Other album',artists:[{name:'Waylon Jennings'}]}, 'Waylon Jennings','Diamonds'),0);
+assert.equal(albumMatchScore({name:'Diamonds',artists:[{name:'Someone else'}]}, 'Waylon Jennings','Diamonds'),0);

@@ -20,8 +20,8 @@ Dates advance independently of taste judgments.
 ## Spotify
 Spotify is a side effect, not proof that release processing succeeded.
 
-Released albums by returning artists on the Transmission watchlist and artists flagged for future listening qualify. Legacy predictions of 85+ also qualify.
-The worker appends one track per eligible album and skips duplicate tracks.
+Watchlisted artists and releases with reviewed album evidence or two distinct musical traits in announcement copy qualify at any play count. Legacy predictions of 85+ also qualify.
+The worker appends two tracks for releases under eight tracks, three otherwise, up to the available songs and skips duplicate tracks.
 Directly named favorites stay in the user's picks, not the sampling queue.
 An existing playlist is never silently trimmed by the scheduled engine.
 
