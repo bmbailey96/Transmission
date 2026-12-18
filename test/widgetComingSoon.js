@@ -40,6 +40,8 @@ const releases=[
  {artist:'D',albumTitle:'Far',releaseDate:'2027-02-01',lifecycle:'upcoming',attentionBand:'direct',attentionRank:3},
  {artist:'E',albumTitle:'Out',releaseDate:'2026-12-10',lifecycle:'released',attentionBand:'direct',attentionRank:3}];
 assert.deepEqual(W.pickAlbums(releases,today).map(a=>a.title),['Direct','Soon']);
+const later=[{artist:'A',albumTitle:'Feb Pick',releaseDate:W.addDays(today,50),attentionBand:'direct',attentionRank:9},{artist:'B',albumTitle:'Jan Pick',releaseDate:W.addDays(today,20),attentionBand:'adjacent',attentionRank:1},{artist:'C',albumTitle:'Too Far',releaseDate:W.addDays(today,200),attentionBand:'direct',attentionRank:9},{artist:'D',albumTitle:'Explore',releaseDate:W.addDays(today,21),attentionBand:'explore',attentionRank:9}];
+assert.deepEqual(W.pickLaterAlbums(later,today).map(a=>a.title),['Jan Pick','Feb Pick'],'Later records come soonest first, past the window, never explore');
 
 const sa={changes:[{showId:'s1',service:{id:'netflix',name:'Netflix',streamingOptionType:'subscription'},timestamp:Date.parse('2026-12-24T12:00:00Z')/1000,link:'https://netflix.com/title/1'},{showId:'s2',service:{id:'hulu',name:'Hulu',streamingOptionType:'subscription'},timestamp:null}],shows:{s1:{id:'s1',title:'New One',tmdbId:'movie/77',releaseYear:2026},s2:{id:'s2',title:'Not Mine',tmdbId:'movie/78'}}};
 const found=W.fromChanges(sa,library.services,today);
