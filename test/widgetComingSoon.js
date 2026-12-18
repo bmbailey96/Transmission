@@ -66,7 +66,7 @@ assert.equal(found.length,1);assert.equal(found[0].tmdbId,77);assert.equal(found
  const rent=W.listRentals({movies:[{id:'9',title:'Poster Film',poster_path:'/p.jpg'}]},{films:{'9':{offers:[{kind:'rent',provider:'Amazon Video',price:4.99,link:'https://watch.amazon.com/x'}]}}});
  assert.equal(rent[0].poster,'https://image.tmdb.org/t/p/w342/p.jpg','A list film keeps its REWIND poster');
  assert.ok(!bare.tv||!bare.tv.backdrop||bare.tv.backdrop.startsWith('https://'),'A backdrop is a full link, never a bare path');
- assert.equal(feed.version,5);assert.equal(feed.tvs[0].title,'Show');assert.equal(feed.tv.title,feed.tvs[0].title,'The single tv stays for older widgets');
+ assert.equal(feed.version,6);assert.ok(Array.isArray(feed.checked.scores)&&feed.checked.rated>0,'The feed says what it rated');assert.equal(feed.tvs[0].title,'Show');assert.equal(feed.tv.title,feed.tvs[0].title,'The single tv stays for older widgets');
  const picks=W.pickShows([{title:'Late',tmdbId:1,season:2,date:'2027-01-10'},{title:'Soon',tmdbId:2,season:1,date:'2026-12-25'}],[{title:'Soon',tmdbId:2,season:1,date:'2026-12-25'},{title:'New A',tmdbId:3,date:'2027-01-02'},{title:'New B',tmdbId:4,date:'2027-01-01'}]);
  assert.deepEqual(picks.map(s=>s.title),['Soon','New A','Late'],'Three shows, his list first, no repeats, soonest first');
  assert.deepEqual(W.pickShows([],[]),[]);
