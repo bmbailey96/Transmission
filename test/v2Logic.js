@@ -60,3 +60,22 @@ assert.equal(spotifyEligible({...unfamiliar, artist:'Fenne Lily'}), true);
 const {albumMatchScore} = require('../lib/spotify/spotifyPlaylist');
 assert.equal(albumMatchScore({name:'Other album',artists:[{name:'Waylon Jennings'}]}, 'Waylon Jennings','Diamonds'),0);
 assert.equal(albumMatchScore({name:'Diamonds',artists:[{name:'Someone else'}]}, 'Waylon Jennings','Diamonds'),0);
+
+// Late in the year the window runs into next year: read both year pages.
+{
+  const { wikipediaYears, fetchWikipediaWindow } = require('../lib/v2/engine');
+  assert.deepEqual(wikipediaYears('2026-12-18'), [2026, 2027]);
+  assert.deepEqual(wikipediaYears('2026-03-01'), [2026]);
+  assert.deepEqual(wikipediaYears('2027-01-05'), [2026, 2027]);
+  (async () => {
+    const asked = [];
+    const both = await fetchWikipediaWindow({ events: [] }, '2026-12-18', async y => { asked.push(y); return [{ artist: 'A', albumTitle: String(y), releaseDate: `${y}-01-22` }]; });
+    assert.deepEqual(asked, [2026, 2027]);
+    assert.deepEqual(both.map(e => e.albumTitle), ['2026', '2027']);
+    const state = { events: [] };
+    const partial = await fetchWikipediaWindow(state, '2026-12-18', async y => { if (y === 2027) throw new Error('404'); return [{ artist: 'A', albumTitle: 'x', releaseDate: '2026-12-30' }]; });
+    assert.equal(partial.length, 1, 'A missing next-year page does not stop this year');
+    await assert.rejects(fetchWikipediaWindow({ events: [] }, '2026-12-18', async () => { throw new Error('down'); }), /down/);
+    console.log('wikipedia year window tests passed');
+  })().catch(err => { console.error(err); process.exit(1); });
+}
