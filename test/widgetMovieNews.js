@@ -68,6 +68,8 @@ assert.deepEqual(Object.keys(N.pruneRatings({a:{ratedAt:now-20*DAY},b:{ratedAt:n
  assert.equal(ratedBatches,1,'Headlines already rated are not rated again');
  assert.equal(again.feed.items[0].film,'Magic');
  const none=await buildFeed({env:{},fetcher,now});
- assert.equal(none.feed.items.length,0);assert.match(none.feed.notes.join(' '),/ANTHROPIC_API_KEY/);
+ assert.deepEqual(none.feed.items.map(i=>i.film),['Magic','The Hidden'],'With no rating, announcement words and quoted titles stand in');
+ assert.equal(Object.keys(none.ratings).length,0,'A guess is never saved as a rating');
+ assert.equal(N.guessRating({headline:'Box Office: A Big Weekend',source:'Deadline'}),null);assert.match(none.feed.notes.join(' '),/ANTHROPIC_API_KEY/);
  console.log('widget movie news ok');
 })().catch(e=>{console.error(e);process.exit(1);});
