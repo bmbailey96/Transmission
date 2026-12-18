@@ -73,3 +73,12 @@ assert.deepEqual(Object.keys(N.pruneRatings({a:{ratedAt:now-20*DAY},b:{ratedAt:n
  assert.equal(N.guessRating({headline:'Box Office: A Big Weekend',source:'Deadline'}),null);assert.match(none.feed.notes.join(' '),/ANTHROPIC_API_KEY/);
  console.log('widget movie news ok');
 })().catch(e=>{console.error(e);process.exit(1);});
+
+// Keyword picks without Claude: his makers lift a pick, committee product and TV drop out, credits are not the film.
+{const g=h=>N.guessRating({headline:h,source:'Variety',short:'Variety'});
+ assert.equal(g('Ryan Reynolds Joins ‘Deadpool 4’ Cast at Marvel'),null);
+ assert.equal(g('Netflix Sets Holiday Movie ‘Snow Day’'),null);
+ assert.equal(g("Vanessa Paradis Reteams With ‘Knife + Heart’ Filmmaker on Horror Thriller 'Dying to Love'").film,'Dying to Love');
+ const aster=g('Ari Aster’s Mysterious Movie ‘Scapegoat’ Adds Himesh Patel');assert.equal(aster.film,'Scapegoat');assert.equal(aster.people,'Ari Aster');assert.ok(aster.fit>=N.MIN_FIT);
+ assert.ok(g('Zendaya Boards Romantic Comedy ‘Summer Love’').fit<N.MIN_FIT,'Plain studio casting stays out');
+ assert.equal(N.guessRating({headline:'THE YOUNG PEOPLE: Oz Perkins’ Latest “Bad Trip” Gets A First Teaser',source:'Fangoria'}).film,'The Young People');}
