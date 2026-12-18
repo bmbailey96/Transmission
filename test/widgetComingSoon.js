@@ -60,5 +60,8 @@ assert.equal(found.length,1);assert.equal(found[0].tmdbId,77);assert.equal(found
  assert.equal(feed.tv.title,'Show');assert.equal(feed.albums.length,2);assert.deepEqual(feed.notes,[]);
  const bare=await buildFeed({library,snapshots,releases,env:{},fetcher,now:Date.parse('2026-12-18T18:00:00Z')});
  assert.deepEqual(bare.films.map(f=>f.title),['Followed Arrival','Cheap Followed'],'With no keys it still shows his own list');
+ const rent=W.listRentals({movies:[{id:'9',title:'Poster Film',poster_path:'/p.jpg'}]},{films:{'9':{offers:[{kind:'rent',provider:'Amazon Video',price:4.99,link:'https://watch.amazon.com/x'}]}}});
+ assert.equal(rent[0].poster,'https://image.tmdb.org/t/p/w342/p.jpg','A list film keeps its REWIND poster');
+ assert.ok(!bare.tv||!bare.tv.backdrop||bare.tv.backdrop.startsWith('https://'),'A backdrop is a full link, never a bare path');
  console.log('widget coming-soon tests passed');
 })().catch(e=>{console.error(e);process.exit(1);});
