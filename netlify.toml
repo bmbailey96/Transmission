@@ -6,6 +6,10 @@
 [functions]
   node_bundler = "esbuild"
 
+# Article photos for the movie news widget, resized by Netlify's image service.
+[images]
+  remote_images = ["https://([a-z0-9-]+\\.)*(hollywoodreporter|deadline|variety|indiewire|fangoria|bloody-disgusting|dreadcentral|thefilmstage|filmmakermagazine)\\.com/.*", "https://i[0-3]\\.wp\\.com/.*", "https://images\\.squarespace-cdn\\.com/.*"]
+
 # V2 has one mutating writer. All legacy discovery/mover/backfill functions
 # remain in the repo as rollback/reference tools but are intentionally unscheduled.
 [functions."v2-engine-trigger"]

@@ -82,3 +82,9 @@ assert.deepEqual(Object.keys(N.pruneRatings({a:{ratedAt:now-20*DAY},b:{ratedAt:n
  const aster=g('Ari Aster’s Mysterious Movie ‘Scapegoat’ Adds Himesh Patel');assert.equal(aster.film,'Scapegoat');assert.equal(aster.people,'Ari Aster');assert.ok(aster.fit>=N.MIN_FIT);
  assert.ok(g('Zendaya Boards Romantic Comedy ‘Summer Love’').fit<N.MIN_FIT,'Plain studio casting stays out');
  assert.equal(N.guessRating({headline:'THE YOUNG PEOPLE: Oz Perkins’ Latest “Bad Trip” Gets A First Teaser',source:'Fangoria'}).film,'The Young People');}
+
+// Photos: taken from media tags, sent through this site's image service, only from outlet hosts.
+{const xml='<rss xmlns:media="http://search.yahoo.com/mrss/"><channel><item><title>Raimi Sets ‘Magic’</title><link>https://deadline.com/m/</link><pubDate>'+new Date().toUTCString()+'</pubDate><media:content url="https://deadline.com/wp-content/uploads/m.jpg" medium="image"/></item></channel></rss>';
+ const [it]=N.parseFeed(xml,{name:'Deadline',short:'Deadline'});assert.equal(it.image,'https://deadline.com/wp-content/uploads/m.jpg');
+ assert.match(N.imageVia(it.image),/^https:\/\/transmissionalbum\.netlify\.app\/\.netlify\/images\?url=https%3A%2F%2Fdeadline\.com/);
+ assert.equal(N.imageVia('https://evil.example.com/a.jpg'),null);}
