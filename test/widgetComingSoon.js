@@ -20,10 +20,10 @@ assert.deepEqual(rentals.map(r=>r.title),['Cheap Followed','Cheap Other'],'Follo
 assert.equal(rentals[0].price,3.99);
 
 const free=[{key:'a',fit:9},{key:'b',fit:9}],plain=[{key:'r',price:3}],must=[{key:'m',price:4,followed:true}];
-assert.deepEqual(W.pickFilms(free,plain).map(f=>f.key),['a','b'],'Two free picks beat a plain rental when the second is strong');
+assert.deepEqual(W.pickFilms(free,plain).map(f=>f.key),['a','b','r'],'Two free picks lead when the second is strong; the rental takes the third poster');
 assert.deepEqual(W.pickFilms(free,must).map(f=>f.key),['a','b','m'],'A followed film for rent always shows');
 assert.equal(W.pickFilms(free,must)[2].mustSee,true);
-assert.deepEqual(W.pickFilms([{key:'a',fit:9},{key:'b',fit:7}],plain).map(f=>f.key),['a','r'],'One free and one rental otherwise');
+assert.deepEqual(W.pickFilms([{key:'a',fit:9},{key:'b',fit:7}],plain).map(f=>f.key),['a','r','b'],'One free and one rental otherwise, the next free pick third');
 assert.deepEqual(W.pickFilms([],plain.concat({key:'r2',price:5})).map(f=>f.key),['r','r2']);
 assert.deepEqual(W.pickFilms([],[]),[]);
 
@@ -62,7 +62,7 @@ assert.equal(found.length,1);assert.equal(found[0].tmdbId,77);assert.equal(found
  assert.ok(calls.filter(u=>u.includes('movieofthenight')).every(u=>!/api_key|X-API-Key/i.test(u)),'The key travels in a header, never the address');
  assert.equal(feed.tv.title,'Show');assert.equal(feed.albums.length,2);assert.deepEqual(feed.notes,[]);
  const bare=await buildFeed({library,snapshots,releases,env:{},fetcher,now:Date.parse('2026-12-18T18:00:00Z')});
- assert.deepEqual(bare.films.map(f=>f.title),['Followed Arrival','Cheap Followed'],'With no keys it still shows his own list');
+ assert.deepEqual(bare.films.map(f=>f.title),['Followed Arrival','Cheap Followed','Cheap Other'],'With no keys it still shows his own list, three posters when there are three');
  const rent=W.listRentals({movies:[{id:'9',title:'Poster Film',poster_path:'/p.jpg'}]},{films:{'9':{offers:[{kind:'rent',provider:'Amazon Video',price:4.99,link:'https://watch.amazon.com/x'}]}}});
  assert.equal(rent[0].poster,'https://image.tmdb.org/t/p/w342/p.jpg','A list film keeps its REWIND poster');
  assert.ok(!bare.tv||!bare.tv.backdrop||bare.tv.backdrop.startsWith('https://'),'A backdrop is a full link, never a bare path');

@@ -88,3 +88,12 @@ assert.deepEqual(Object.keys(N.pruneRatings({a:{ratedAt:now-20*DAY},b:{ratedAt:n
  const [it]=N.parseFeed(xml,{name:'Deadline',short:'Deadline'});assert.equal(it.image,'https://deadline.com/wp-content/uploads/m.jpg');
  assert.match(N.imageVia(it.image),/^https:\/\/transmissionalbum\.netlify\.app\/\.netlify\/images\?url=https%3A%2F%2Fdeadline\.com/);
  assert.equal(N.imageVia('https://evil.example.com/a.jpg'),null);}
+
+// Stills: an exact title match from last year on, never an older film of the same name or an untitled project.
+{const now=Date.parse('2026-12-19T12:00:00Z');
+ const res=[{title:'Rot',release_date:'1999-05-01',backdrop_path:'/old.jpg'},{title:'Rot',release_date:'',backdrop_path:'/new.jpg'}];
+ assert.equal(N.pickStill(res,'Rot',now),'https://image.tmdb.org/t/p/w780/new.jpg');
+ assert.equal(N.pickStill([{title:'Rot',release_date:'1999-05-01',backdrop_path:'/old.jpg'}],'Rot',now),null);
+ assert.equal(N.pickStill([{title:'Rotten',release_date:'2027-01-01',poster_path:'/p.jpg'}],'Rot',now),null);
+ assert.equal(N.pickStill(res,'Untitled Ari Aster film',now),null);
+ assert.match(N.imageVia('https://image.tmdb.org/t/p/w780/new.jpg'),/^https:\/\/transmissionalbum\.netlify\.app\/\.netlify\/images\?url=https%3A%2F%2Fimage\.tmdb\.org/);}
